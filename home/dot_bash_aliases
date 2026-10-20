@@ -50,3 +50,7 @@ alias tmx='$VISUAL $HOME/.config/tmux/tmux.conf'
 alias zz=fg
 alias zx='zoxide remove "$PWD" && printf "\033[31mRemoved %s from zoxide database.\033[0m\n" "$PWD"'
 alias ree='clear -x && echo "(╯°□°)╯︵ ┻━┻" && exec "$SHELL"'
+alias brewup='HOMEBREW_NO_ENV_HINTS=1 brew update && brew upgrade -y; brew cleanup -s >/dev/null 2>&1'
+alias brewdump='brew bundle dump --force --file=- | awk '\''/^#/{comment=$0; next} {print $0 "\t" comment; comment=""}'\'' | sort > "$HOME/.cache/chezmoi/Brewfile" 2>/dev/null && echo "Brewfile updated"'
+# find and remove all .DS_Store files in the current directory and its subdirectories
+alias dsclean='find . -name ".DS_Store" -type f -delete'

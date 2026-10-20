@@ -1,5 +1,8 @@
 #!/bin/sh
 
+# shellcheck source=../lib/common.sh
+. "$HOME/.local/lib/common.sh"
+
 hidden_power() {
 	input=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')
 	unownstring=""
@@ -20,11 +23,8 @@ hidden_power() {
 
 	# XXX: don't quote this!
 	pokeget $unownstring --hide-name; sleep .1;
-}
+|}
 
-if [ $# -eq 0 ]; then
-	echo "Usage: $0 <string>"
-	exit 1
-fi
+[ $# -gt 0 ] || die "Usage: $0 <string>"
 
 hidden_power "$1"

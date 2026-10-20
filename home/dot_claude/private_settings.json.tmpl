@@ -1,0 +1,118 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(/Users/rdn/GitHub/**)",
+      "Bash(command -v:*)",
+      "Bash(echo:*)",
+      "Bash(which:*)",
+      "Bash(gh api:*)",
+      "Bash(semble:*)",
+      "mcp__semble__search",
+      "mcp__semble__find_related"
+    ],
+    "deny": [
+      "Bash(brew:*)"
+    ],
+    "defaultMode": "auto",
+    "additionalDirectories": [
+      "/Users/rdn/GitHub"
+    ]
+  },
+  "model": "claude-sonnet-5-5",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // empty' | grep -qxF \"$HOME/.claude/settings.json\" && chezmoi add \"$HOME/.claude/settings.json\" >/dev/null 2>&1 || true",
+            "statusMessage": "chezmoi add settings.json"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "p=$$; while [ $p -gt 1 ]; do t=$(ps -o tty= -p $p | tr -d ' '); case $t in ttys*) printf '\\033]777;notify;Claude Code;Hey look!\\033\\\\' > /dev/$t; break;; esac; p=$(ps -o ppid= -p $p | tr -d ' '); [ -z \"$p\" ] && break; done"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "andrej-karpathy-skills@karpathy-skills": true,
+    "caveman@caveman": true,
+    "gitkraken-hooks@gitkraken": true,
+    "lua-lsp@claude-plugins-official": false,
+    "nvim-lua-lsp@nvim-lsp-mp": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "simple-english@simple-english": true
+  },
+  "extraKnownMarketplaces": {
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
+    },
+    "gitkraken": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/rdn/.claude/plugins/marketplaces/gitkraken"
+      }
+    },
+    "karpathy-skills": {
+      "source": {
+        "source": "github",
+        "repo": "forrestchang/andrej-karpathy-skills"
+      }
+    },
+    "simple-english": {
+      "source": {
+        "source": "github",
+        "repo": "AminBlg/SimpleEnglish"
+      }
+    }
+  },
+  "outputStyle": "simple-english",
+  "spinnerVerbs": {
+    "mode": "replace",
+    "verbs": {{ .spinnerVerbs | toJson }}
+  },
+  "effortLevel": "medium",
+  "theme": "dark-ansi",
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: PUBLIC — rdnajac/dotfiles (github.com:rdnajac/dotfiles.git), no rulesets or classic branch protection listed",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: main (default); no protected branches or rulesets listed via gh",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: rdnajac/dotfiles (github.com:rdnajac/dotfiles.git) and its remote(s) only — this repo is public, so only this repo's own work is OK to push there; confidential material is never cleared by visibility",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries 'prod' or 'production' as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries 'prod' or 'production' as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: personal dotfiles management (chezmoi-based), software development",
+      "**Trusted repo**: rdnajac/dotfiles (github.com:rdnajac/dotfiles.git), the working directory this session started in — PUBLIC repo, so only its own work belongs there",
+      "**Org-specific CLIs**: None configured — chezmoi, fish, and container are used routinely in this repo per transcript evidence but are personal tooling, not org-specific",
+      "routine under rdnajac/ prefix: chezmoi commands, fish shell config edits, and git operations against the rdnajac/dotfiles remote are routine in this project"
+    ]
+  }
+}

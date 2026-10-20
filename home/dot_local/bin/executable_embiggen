@@ -1,17 +1,14 @@
 #!/bin/sh
 ## Extract various archive formats.
 
-if [ $# -ne 1 ]; then
-	echo "Usage: $0 <archive>" >&2
-	exit 1
-fi
+# shellcheck source=../lib/common.sh
+. "$HOME/.local/lib/common.sh"
+
+[ $# -eq 1 ] || die "Usage: $0 <archive>"
 
 archive=$1
 
-if [ ! -f "$archive" ]; then
-	echo "$0: file not found: $archive" >&2
-	exit 1
-fi
+[ -f "$archive" ] || die "$0: file not found: $archive"
 
 case "$archive" in
 *.tar.gz | *.tgz) tar -xvzf "$archive" ;;
@@ -22,8 +19,5 @@ case "$archive" in
 *.zip) unzip "$archive" ;;
 *.rar) unrar x "$archive" ;;
 *.7z) 7z x "$archive" ;;
-*)
-	echo "$0: unknown or unsupported file type: $archive" >&2
-	exit 1
-	;;
+*) die "$0: unknown or unsupported file type: $archive" ;;
 esac

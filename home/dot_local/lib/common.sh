@@ -2,19 +2,13 @@
 # POSIX-compliant helper functions
 
 # prints yellow message to stderr
-info() {
-	printf "\033[33m%s\033[0m\n" "$*" >&2
-}
+info() { printf "\033[33m%s\033[0m\n" "$*" >&2; }
 
 # prints red message to stderr
-error() {
-	printf "\033[31m%s\033[0m\n" "$*" >&2
-}
+error() { printf "\033[31m%s\033[0m\n" "$*" >&2; }
 
 # prints green message to stderr
-success() {
-	printf "\033[32m%s\033[0m\n" "$*" >&2
-}
+success() { printf "\033[32m%s\033[0m\n" "$*" >&2; }
 
 yay() {
 	printf "%s%s%s%s%s%s%s%s%s\n" \
@@ -37,17 +31,4 @@ die() {
 
 cd_or_die() {
 	cd "$1" || die "Failed to change directory to '$1'"
-}
-
-# Convert a file into a Bash array of lines
-file_to_array() {
-	local file="$1"
-	local lines=()
-	local line
-	while IFS= read -r line; do
-		lines+=("$line")
-	done < "$file" || return 1
-	# Now `lines` is the array
-	# To print or use:
-	printf '%s\n' "${lines[@]}"
 }
