@@ -1,5 +1,0 @@
-{{- if stdinIsATTY -}}
-#!/bin/sh
-set -eu
-"$HOME/.local/bin/mise" exec -- atuin login </dev/tty
-{{- end -}}

@@ -6,3 +6,6 @@ fisher.fish
 .zshenv
 .config/zsh
 {{- end }}
+Brewfile
+Justfile
+install.sh

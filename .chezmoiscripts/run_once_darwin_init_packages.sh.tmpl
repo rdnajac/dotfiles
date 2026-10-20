@@ -3,7 +3,7 @@
 set -eu
 
 export NONINTERACTIVE=1 HOMEBREW_NO_ENV_HINTS=1
-BREWFILE="{{ .chezmoi.sourceDir }}/../Brewfile"
+BREWFILE="{{ .chezmoi.sourceDir }}/Brewfile"
 
 if ! command -v brew >/dev/null 2>&1; then
 	/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
