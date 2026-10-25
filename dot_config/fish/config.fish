@@ -12,7 +12,7 @@ if status is-interactive
   __source_if_command atuin init fish
   __source_if_command chezmoi completion fish
   __source_if_command fzf --fish
-  __source_if_command starship init fish
+  # __source_if_command starship init fish
   __source_if_command thefuck --alias
   __source_if_command zoxide init fish
 

@@ -1,0 +1,57 @@
+default:
+  just --list
+
+fmt:
+  stylua -v .
+
+gen *args:
+  nvim -l scripts/gen.lua {{args}}
+
+update-plugins:
+  nvim -c 'lua vim.pack.update()'
+
+update-plugins-force:
+  nvim --headless -c 'lua vim.pack.update(nil, {force=true})' -c 'q'
+
+profile *args:
+  nvim -c 'set rtp+=/Users/rdn/.local/share/nvim/site/pack/core/opt/snacks.nvim' \
+       -c 'lua require("snacks.profiler").startup({startup={event="InsertEnter"}, presets={startup={min_time=0.5}}})' {{args}}
+
+act:
+  act -P ubuntu-latest=ghcr.io/catthehacker/ubuntu:full-latest --container-architecture linux/amd64
+
+install-neovim:
+  #!/bin/sh
+  set -e
+  die() { printf "%s\n" "$1"; exit "${2:-1}"; }
+  case "$(uname -s)" in
+  Darwin) OS_NAME="macos" ;;
+  Linux) OS_NAME="linux" ;;
+  *) die "Unsupported OS: $(uname -s)" ;;
+  esac
+  case "$(uname -m)" in
+  x86_64) ARCH_NAME="x86_64" ;;
+  arm64 | aarch64) ARCH_NAME="arm64" ;;
+  *) die "Unsupported architecture: $(uname -m)" ;;
+  esac
+  ASSET="nvim-${OS_NAME}-${ARCH_NAME}.tar.gz"
+  TARPATH="/tmp/$ASSET"
+  TAR_BASE="https://github.com/neovim/neovim/releases/download/nightly"
+  INSTALL_DIR="$HOME/.${ASSET%.tar.gz}"
+  LOCALBIN="$HOME/.local/bin"
+  rm -rf "$INSTALL_DIR"
+  mkdir -p "$INSTALL_DIR" "$LOCALBIN"
+  printf "→ Downloading Neovim nightly (%s)...\n" "$ASSET"
+  curl -L "$TAR_BASE/$ASSET" -o "$TARPATH" || die "Download failed"
+  printf "→ Installing Neovim...\n"
+  tar -xzf "$TARPATH" -C "$INSTALL_DIR" --strip-components=1 || die "Extraction failed"
+  ln -sf "$INSTALL_DIR/bin/nvim" "$LOCALBIN/nvim" || die "Failed to link nvim to $LOCALBIN"
+  rm -f "$TARPATH"
+  printf "neovim nightly installed!\n"
+
+semble-index-vimruntime-docs:
+  echo '!*.txt' > "$VIMRUNTIME/doc/.sembleignore"
+
+semble-index-vim-pack-docs:
+  echo '!*.txt' > "$PACKDIR/.sembleignore"
+

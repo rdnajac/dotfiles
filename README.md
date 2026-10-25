@@ -12,6 +12,8 @@ note: curl is required even by the install script. on ubuntu/debian run:
 sudo apt update && sudo apt install curl # && sudo apt upgrade -y
 ```
 
+...then run `atuin login`
+
 <!-- ## Other `curl`-to-`sh` installations -->
 
 ### `brew`

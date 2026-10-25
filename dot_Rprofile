@@ -1,0 +1,11 @@
+options(repos = c(CRAN = "https://cran.rstudio.org"))
+
+if (interactive()) {
+  cat(sprintf("Sourced: %s\n", sys.frame(1)$ofile))
+  if (!require("BiocManager", quietly = TRUE)) {
+    install.packages("BiocManager")
+  }
+BiocManager::install(version = "3.23")
+}
+
+# vim: ft=r
