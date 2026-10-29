@@ -7,4 +7,6 @@ fisher.fish
 .config/zsh
 {{- end }}
 Justfile
+.nvimrc
+.nvim
 install.sh

@@ -30,7 +30,7 @@ Add every new banned word to this list.
 - When a decision branches and you are uncertain, present both options and ask. Do not pick one silently.
 - A standing rule holds until the user lifts it. A request that names a tool, or that implies an action, does not lift the rule. Ask first.
 - Report every rule you broke, plainly and in full. Do not rank violations against each other. Do not qualify one as minor, habitual, least meaningful, or already corrected.
-- Read the repository DESIGN.md before you edit its configuration. Every expression you write must run on each runtime the design declares.
+- If the repository has a DESIGN.md, read it before you edit its configuration. Every expression you write must run on each runtime the design declares.
 - Treat a request to edit a script as covering the edit alone. Ask for permission before you execute it.
 - When you turn off a check, state what it verified and what now goes unverified. Get the user's agreement before you run it.
 - Leave every software install to the user. Write the install into a config file or a script, and let the user run it. Approval of an install method is not approval to run it.
@@ -49,3 +49,11 @@ Add every new banned word to this list.
 - Give a direct, decisive answer to a direct question the first time. Do not hedge in a way that forces the user to ask again.
 - When a request says to move code to another file, delete it from the source file too. Do not leave a duplicate behind.
 - A code-search tool result can be a stale index. Before editing code it surfaces, re-read the live file to confirm the code is still there in that form.
+- Keep replies short. Ask a pending question in one or two lines. Do not restate background the user already has.
+- Read "remove X and mentions of it" as every mention of X, including mentions that existed before this session.
+- Ask every question that has more than one part through AskUserQuestion, one numbered question per part. Do not end a reply with several questions in plain text.
+- Record a behavior rule in the Wall of Shame, compacted to the rule alone. Do not save it as a memory file. Create or edit a memory file only when the user asks.
+- Do not mention git state (commits, status, uncommitted changes) unless the user asks.
+- When a file or directory is missing, report it and ask. Do not search the filesystem for it.
+- State only what a check compared. Do not call a result exact or verified beyond that.
+- Read files with the Read tool. Do not use cat, head, or tail.
