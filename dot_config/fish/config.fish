@@ -8,8 +8,16 @@ __source_if_command /opt/homebrew/bin/brew shellenv
 
 # commands to run in interactive sessions go here
 if status is-interactive
+  if command -q atuin
+    set -gx ATUIN_NOBIND "true"
+    atuin init fish | source
+
+    # bind to ctrl-r in normal and insert mode, add any other bindings you want here too
+    bind \cr _atuin_search
+    # bind -M insert \cr _atuin_search
+  end
+
   __source_if_command mise activate fish
-  __source_if_command atuin init fish
   __source_if_command chezmoi completion fish
   __source_if_command fzf --fish
   # __source_if_command starship init fish

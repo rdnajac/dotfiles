@@ -5,10 +5,8 @@ brew "aws-cdk"	# AWS Cloud Development Kit - framework for defining AWS infra as
 brew "awscli"	# Official Amazon AWS command-line interface
 brew "bash-language-server"	# Language Server for Bash
 brew "bat"	# Clone of cat(1) with syntax highlighting and Git integration
-brew "bear"	# Generate compilation database for clang tooling
 brew "bison"	# Parser generator
 brew "boost"	# Collection of portable C++ source libraries
-brew "broot"	# New way to see and navigate directory trees
 brew "cairo"	# Vector graphics library with cross-device output support
 brew "cask"	# Emacs dependency management
 brew "ccache"	# Object-file caching compiler wrapper
@@ -28,7 +26,6 @@ brew "doxygen"	# Generate documentation for several programming languages
 brew "duckdb"	# Embeddable SQL OLAP Database Management System
 brew "dust"	# More intuitive version of du in rust
 brew "ewhauser/tap/shuck-cli", trusted: true	# A fast shell script linter
-brew "eza"	# Modern, maintained replacement for ls
 brew "ffmpeg"	# Play, record, convert, and stream select audio and video codecs
 brew "figlet"	# Banner-like program prints strings as ASCII art
 brew "fish-lsp"	# LSP implementation for the fish shell language
@@ -78,7 +75,6 @@ brew "postgresql@17", link: true	# Object-relational database system
 brew "prettier"	# Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML
 brew "python@3.12"	# Interpreted, interactive, object-oriented programming language
 brew "qt"	# Cross-platform application and UI framework
-brew "r"	# Software environment for statistical computing
 brew "rclone"	# Rsync for cloud storage
 brew "readline"	# Library for command-line editing
 brew "ruby-install"	# Install Ruby, JRuby, Rubinius, TruffleRuby, or mruby
