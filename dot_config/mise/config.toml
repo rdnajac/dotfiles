@@ -3,6 +3,6 @@ atuin = "latest"
 fd = "latest"
 just = "latest"
 micromamba = "latest"
-neovim = "nightly"
+neovim = { version = "nightly", postinstall = "echo '!*.txt' > \"$MISE_TOOL_INSTALL_PATH/share/nvim/runtime/.sembleignore\"" }
 ripgrep = "latest"
 zoxide = "latest"

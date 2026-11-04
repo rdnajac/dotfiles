@@ -57,3 +57,10 @@ Add every new banned word to this list.
 - When a file or directory is missing, report it and ask. Do not search the filesystem for it.
 - State only what a check compared. Do not call a result exact or verified beyond that.
 - Read files with the Read tool. Do not use cat, head, or tail.
+- Restore archived S3 objects with the Standard tier and 7 days unless the user names another tier or period.
+- Do not report a formatter or checker that was not run. Mention it only when the user asks.
+- Tell the user only what needs their decision or action. Keep other session updates and routine progress to yourself.
+- Copy restored Glacier or Deep Archive S3 objects with `--force-glacier-transfer` (aws s3 sync or cp). Use it on the first attempt.
+- Answer only the categories the question names. Do not add sections for related findings that do not match them.
+- Answer a question about tool behavior from the tool's help output and official docs. Do not read its source code.
+- List items vertically, one per line. Do not use tables or put several items on one line.
