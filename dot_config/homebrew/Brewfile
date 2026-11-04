@@ -3,7 +3,6 @@ brew "apfel"	# Apple Intelligence from the command-line, with OpenAi-compatible 
 brew "automake"	# Tool for generating GNU Standards-compliant Makefiles
 brew "aws-cdk"	# AWS Cloud Development Kit - framework for defining AWS infra as code
 brew "awscli"	# Official Amazon AWS command-line interface
-brew "bash-language-server"	# Language Server for Bash
 brew "bat"	# Clone of cat(1) with syntax highlighting and Git integration
 brew "bison"	# Parser generator
 brew "boost"	# Collection of portable C++ source libraries
@@ -28,7 +27,6 @@ brew "dust"	# More intuitive version of du in rust
 brew "ewhauser/tap/shuck-cli", trusted: true	# A fast shell script linter
 brew "ffmpeg"	# Play, record, convert, and stream select audio and video codecs
 brew "figlet"	# Banner-like program prints strings as ASCII art
-brew "fish-lsp"	# LSP implementation for the fish shell language
 brew "fish"	# User-friendly command-line shell for UNIX-like operating systems
 brew "fortune"	# Infamous electronic fortune-cookie generator
 brew "fzf"	# Command-line fuzzy finder written in Go
@@ -59,7 +57,6 @@ brew "librsvg"	# Library to render SVG files using Cairo
 brew "libxlsxwriter"	# C library for creating Excel XLSX files
 brew "libyaml"	# YAML Parser
 brew "lolcat"	# Rainbows and unicorns in your console!
-brew "lua-language-server"	# Language Server for the Lua language
 brew "mermaid-cli"	# CLI for Mermaid library
 brew "mole"	# Deep clean and optimize your Mac
 brew "mysql"	# Open source relational database management system
@@ -72,35 +69,26 @@ brew "pandoc"	# Swiss-army knife of markup format conversion
 brew "pipx"	# Execute binaries from Python packages in isolated environments
 brew "pkgconf"	# Package compiler and linker metadata toolkit
 brew "postgresql@17", link: true	# Object-relational database system
-brew "prettier"	# Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML
 brew "python@3.12"	# Interpreted, interactive, object-oriented programming language
 brew "qt"	# Cross-platform application and UI framework
 brew "rclone"	# Rsync for cloud storage
 brew "readline"	# Library for command-line editing
 brew "ruby-install"	# Install Ruby, JRuby, Rubinius, TruffleRuby, or mruby
-brew "ruff"	# Extremely fast Python linter, written in Rust
-brew "rumdl"	# Markdown Linter and Formatter written in Rust
 brew "sdl2-compat"	# SDL2 compatibility layer that uses SDL3 behind the scenes
-brew "shellharden"	# Bash syntax highlighter that encourages/fixes variables quoting
-brew "shfmt"	# Autoformat shell script source code
 brew "siege"	# HTTP regression testing and benchmarking utility
 brew "sqlite"	# Command-line interface for SQLite
 brew "starship"	# Cross-shell prompt for astronauts
-brew "stylua"	# Opinionated Lua code formatter
 brew "tealdeer"	# Very fast implementation of tldr in Rust
 brew "telnet"	# User interface to the TELNET protocol
 brew "thefuck"	# Programmatically correct mistyped console commands
 brew "tmux"	# Terminal multiplexer
-brew "tombi"	# TOML formatter, linter and language server
 brew "tree-sitter-cli"	# Parser generator tool
 brew "tree-sitter"	# Incremental parsing library
 brew "tree"	# Display directories as trees (with optional color/HTML output)
-brew "ts_query_ls"	# LSP implementation for Tree-sitter's query files
 brew "wget"	# Internet file retriever
 brew "wireshark"	# Network analyzer and capture tool - without graphical user interface
 brew "xz"	# General-purpose data compression with high compression ratio
 brew "yajl"	# Yet Another JSON Library
-brew "yaml-language-server"	# Language Server for Yaml Files
 brew "yarn"	# JavaScript package manager
 brew "zig"	# Programming language designed for robustness, optimality, and clarity
 brew "zlib"	# General-purpose lossless data-compression library
@@ -110,7 +98,6 @@ cargo "cargo-generate"
 cask "balenaetcher"	# Tool to flash OS images to SD cards & USB drives
 cask "claude-code"	# Terminal-based AI coding assistant
 cask "claude"	# Anthropic's official Claude AI desktop app
-cask "copilot-language-server"	# Language Server Protocol server for GitHub Copilot
 cask "db-browser-for-sqlite"	# Browser for SQLite databases
 cask "firefox"	# Web browser
 cask "ghostty"	# Terminal emulator that uses platform-native UI and GPU acceleration
@@ -126,7 +113,6 @@ cask "skim"	# PDF reader and note-taking application
 cask "sshfs-mac"	# Network filesystem client to connect to SSH servers
 cask "temurin"	# JDK from the Eclipse Foundation (Adoptium)
 npm "pnpm"	
-npm "vscode-langservers-extracted"	
 tap "aws/tap", trusted: true	
 tap "ewhauser/tap", trusted: true	
 tap "gromgit/fuse", trusted: true	

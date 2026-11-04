@@ -6,3 +6,21 @@ micromamba = "latest"
 neovim = { version = "nightly", postinstall = "echo '!*.txt' > \"$MISE_TOOL_INSTALL_PATH/share/nvim/runtime/.sembleignore\"" }
 ripgrep = "latest"
 zoxide = "latest"
+
+# language servers
+"github:github/copilot-language-server-release" = "latest"
+"github:ribru17/ts_query_ls" = "latest"
+lua-language-server = "latest"
+"npm:bash-language-server" = "latest"
+"npm:fish-lsp" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
+"npm:yaml-language-server" = "latest"
+tombi = "latest"
+
+# formatters
+prettier = "latest"
+ruff = "latest"
+rumdl = "latest"
+shellharden = "latest"
+shfmt = "latest"
+stylua = "latest"
