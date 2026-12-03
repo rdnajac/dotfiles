@@ -1,0 +1,119 @@
+# .zshrc
+# vim: ft=zsh
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+#__source_if_exists() { [ -f "$1" ] && . "$1"
+[ -f "$HOME"/.bash_aliases ] && . "$HOME"/.bash_aliases
+[ -f "$HOME"/.profile ] && . "$HOME"/.profile
+setopt interactivecomments # makes `#` behave like a comment character in interactive shells
+setopt APPEND_HISTORY
+setopt INC_APPEND_HISTORY SHARE_HISTORY
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_REDUCE_BLANKS
+
+# see `/private/etc/zshrc` for defaults
+mkdir -p "$HOME/.local/state/zsh" "$HOME/.cache/zsh"
+# mkdir -p "$HOME/{.local/state,.cache}/zsh" "$HOME/.cache/zsh"
+export HISTFILE="$HOME/.local/state/zsh/history"
+# export HISTSIZE=10000
+# export SAVEHIST=10000
+
+FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
+autoload -Uz compinit && compinit -d "$HOME/.cache/zsh/zcompdump" # initialize zsh's completion system
+# autoload -Uz bashcompinit && bashcompinit             # enable bash completion scripts
+
+zstyle ':completion:*' cache-path "$HOME/.cache/zsh"
+zstyle ':completion:*:rsync:*' remote-access yes # rsync completion over ssh
+zstyle ':completion:*:rsync:*' tag-order hosts remote-directories files
+
+# override macOS tools with GNU versions if available
+# if the names are the same, rely on the `$PATH` order
+# alias awk="${HOMEBREW_PREFIX}/bin/gawk"
+# alias ctags="${HOMEBREW_PREFIX}/bin/ctags"
+
+# only run the shell init scripts if the commands are available
+__eval_if_command() {
+	command -v "$1" > /dev/null 2>&1 && eval "$("$@")"
+}
+
+__eval_if_command mise activate zsh
+__eval_if_command chezmoi completion zsh
+__eval_if_command thefuck --alias
+__eval_if_command zoxide init zsh
+__eval_if_command fzf --zsh
+
+# TODO: use eval if command
+if command -v atuin > /dev/null 2>&1; then
+	export ATUIN_NOBIND=true
+	eval "$(atuin init zsh)"
+	bindkey '^r' atuin-search
+fi
+
+unset -f __eval_if_command
+
+# open files in the parent Neovim when run inside its terminal
+e() {
+	if [ "$NVIM" == "" ]; then
+		exec nvim "$@"
+	fi
+	# nvim --server "$NVIM" --remote $1
+	nvim --server "$NVIM" --remote-expr "execute('drop '.fnameescape('${1:A}'))" > /dev/null
+}
+
+# run the last command again with sudo
+please() {
+	last_command=$(fc -ln -1)
+	last_command=${last_command# }
+	printf '\033[0;33m%s\033[0m\n' "$last_command"
+	case $last_command in
+	sudo*) eval "$last_command" ;;
+	*) eval "sudo $last_command" ;;
+	esac
+}
+
+# Zsh Line Editor (ZLE)
+# https://zsh.sourceforge.io/Guide/zshguide04.html#l76
+# https://zsh.sourceforge.io/Doc/Release/Zsh-Line-Editor.html#Zsh-Line-Editor
+
+# Run command without clearing input with `<M-Enter>`
+# tested on alacrity, ghostty
+bindkey '\e\r' accept-and-hold
+
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[1;2A' up-line-or-beginning-search   # <S-Up>
+bindkey '^[[1;2B' down-line-or-beginning-search # <S-Down>
+bindkey "^[[1;2C" forward-word                  # <S-Right>
+bindkey "^[[1;2D" backward-word                 # <S-Left>
+
+bindkey "^[[1;4D" beginning-of-line # <M-S-Left>
+bindkey "^[[1;4C" end-of-line       # <M-S-Right>
+
+# https://zsh.sourceforge.io/Guide/zshguide04.html#l87
+export WORDCHARS=${WORDCHARS//[&.;\/]/}
+
+change-first-word() {
+	zle beginning-of-line -N
+	zle kill-word
+}
+zle -N change-first-word
+bindkey '^H' change-first-word # <C-BS> to delete first word
+
+# XXX: don't disable bracketed paste, do this instead:
+zle_highlight=('paste:none')
+
+# report the working directory to the Neovim terminal (OSC 7)
+if [ -n "$NVIM" ]; then
+	__print_osc7() {
+		printf '\033]7;file://%s\033\\' "$PWD"
+	}
+	autoload -Uz add-zsh-hook
+	add-zsh-hook chpwd __print_osc7
+fi
+
+# start Neovim as a child job in Ghostty so `<C-z>` and `fg` work
+if [[ -o interactive && $TERM_PROGRAM == ghostty && -z $NVIM && -z $TMUX ]]; then
+	nvim
+fi

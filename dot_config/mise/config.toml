@@ -3,10 +3,11 @@ atuin = "latest"
 claude = "latest"
 fd = "latest"
 just = "latest"
-micromamba = "latest"
-neovim = "nightly"
 ripgrep = "latest"
+tree-sitter = "latest"
 zoxide = "latest"
+#
+neovim = "nightly"
 
 # language servers
 "cargo:emmylua_check" = "latest"

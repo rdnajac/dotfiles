@@ -25,19 +25,18 @@ alias symlink='ln -sfhwF'
 # alias sync='rsync -avz --progress --exclude=".*"'
 alias cz=chezmoi
 alias cze='cz edit --apply'
-alias e='cz edit --apply'
-alias ba='cze ~/.bash_aliases'
-alias fa='cze ~/.config/fish/config.fish'
 alias czm='cz managed'
 alias czu='cz unmanaged'
 alias czx='cz execute-template --file'
+alias ba='cze ~/.bash_aliases'
+alias fa='cze ~/.config/fish/config.fish'
 alias g=git
 alias j=just
 alias m=mo
 alias ma='mo analyze'
 alias mm=micromamba
 alias rscript=Rscript
-# alias nv=nvim
+alias nv=nvim
 # alias nvr='nvim --headless --noplugin --server "$NVIM" --remote-expr'
 alias pbedit='nvim +Clipboard' # edit the system clipboard with nvim
 alias qp='quarto preview'
@@ -55,3 +54,6 @@ alias brewdump='brew bundle dump --force --file=- | awk '\''/^#/{comment=$0; nex
 alias brewin='brew bundle --global'
 # find and remove all .DS_Store files in the current directory and its subdirectories
 alias dsclean='find . -name ".DS_Store" -type f -delete'
+
+# Get list of SSH hosts from ~/.ssh/config and present with fzf
+# grep '^Host ' ~/.ssh/config \ | sed 's/^Host //' \ | grep -v '\*' \ | fzf --cycle --layout=reverse
